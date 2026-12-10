@@ -17,6 +17,8 @@ import { WarningField } from '@/component-library/features/fields/WarningField';
 import { RSEDetailsProtocol } from '@/lib/core/entity/rucio';
 import { InfoField } from '@/component-library/features/fields/InfoField';
 import { Divider } from '@/component-library/atoms/misc/Divider';
+import { Button } from '@/component-library/atoms/form/button';
+import { HiPlus } from 'react-icons/hi';
 
 /**
  * A responsive divider component for RSE sections.
@@ -77,11 +79,18 @@ const DetailsRSEKeyValues = ({ meta }: { meta: RSEDetailsViewModel }) => {
 const DetailsRSEAttributes = ({ attributes }: { attributes: RSEAttributeViewModel }) => {
     return (
         <div className="space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center gap-x-5">
                 <Heading text="Attributes" size="md" />
                 {attributes.attributes.length > 0 && (
                     <span className="text-sm font-medium text-neutral-600 dark:text-neutral-400">{attributes.attributes.length}</span>
                 )}
+                {/* Just to check */}
+                <Button
+                    className="shrink-0 ms-auto"
+                >
+                    <HiPlus className="mr-1 h-4 w-4" />
+                    Add attribute
+                </Button>
             </div>
             {attributes.attributes.length !== 0 ? (
                 <div className="rounded-lg bg-neutral-0 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 shadow-xs overflow-hidden h-[calc(100vh-20rem)]">

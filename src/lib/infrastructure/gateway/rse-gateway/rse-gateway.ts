@@ -1,4 +1,4 @@
-import { ListRSEsDTO, RSEAttributeDTO, RSEDetailsDTO, RSEProtocolDTO, RSEUsageDTO } from '@/lib/core/dto/rse-dto';
+import { ListRSEsDTO, RSEAttributeDTO, RSEDetailsDTO, RSEMutationDTO, RSEProtocolDTO, RSEUsageDTO } from '@/lib/core/dto/rse-dto';
 import RSEGatewayOutputPort from '@/lib/core/port/secondary/rse-gateway-output-port';
 import { injectable } from 'inversify';
 import ListRSEsEndpoint from './endpoints/list-rses-endpoint';
@@ -6,6 +6,7 @@ import GetRSEEndpoint from './endpoints/get-rse-endpoint';
 import GetRSEAttributesEndpoint from './endpoints/get-rse-attributes-endpoint';
 import GetRSEProtocolsEndpoint from './endpoints/get-rse-protocols-endpoint';
 import GetRSEUsageEndpoint from '@/lib/infrastructure/gateway/rse-gateway/endpoints/get-rse-usage-endpoint';
+import AddRSEAttributeEndpoint from './endpoints/add-rse-attribute-endpoint';
 
 @injectable()
 export default class RSEGateway implements RSEGatewayOutputPort {
@@ -23,6 +24,12 @@ export default class RSEGateway implements RSEGatewayOutputPort {
 
     async getRSEAttributes(rucioAuthToken: string, rseName: string): Promise<RSEAttributeDTO> {
         const endpoint = new GetRSEAttributesEndpoint(rucioAuthToken, rseName);
+        const dto = await endpoint.fetch();
+        return dto;
+    }
+
+    async addRSEAttribute(rucioAuthToken: string, rseName: string, key: string, value: string): Promise<RSEMutationDTO> {
+        const endpoint = new AddRSEAttributeEndpoint(rucioAuthToken, rseName, key, value);
         const dto = await endpoint.fetch();
         return dto;
     }
